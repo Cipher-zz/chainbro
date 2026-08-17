@@ -1,0 +1,40 @@
+# ================================
+# Godot 4 · Chained Runners · .gitignore
+# ================================
+
+# Godot 编辑器缓存 / 导入元数据（每台机器自动重建，不要 commit）
+.godot/
+.import/
+
+# 导出配置（含敏感 key 时不 commit；否则可移除该行）
+export.cfg
+export_presets.cfg
+
+# 已导入的翻译
+*.translation
+
+# Mono / C# 相关（本项目未用 C# 也无害预留）
+.mono/
+data_*/
+mono_crash.*.json
+
+# 构建产物
+*.exe
+*.pck
+*.dmg
+*.zip
+build/
+exports/
+
+# 系统 / IDE
+Thumbs.db
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# 临时文件
+*.tmp
+*.bak
+*~
