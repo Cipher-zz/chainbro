@@ -1,12 +1,12 @@
-[gd_scene load_steps=14 format=3 uid="uid://cchainedrunners0"]
+[gd_scene format=3 uid="uid://cii0qi15lcptp"]
 
-[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_gm"]
-[ext_resource type="Script" path="res://scripts/Player.gd" id="2_pl"]
-[ext_resource type="Script" path="res://scripts/PlayerVisual.gd" id="3_pv"]
-[ext_resource type="Script" path="res://scripts/Rope.gd" id="4_rp"]
-[ext_resource type="Script" path="res://scripts/Checkpoint.gd" id="5_cp"]
-[ext_resource type="Script" path="res://scripts/Goal.gd" id="6_gl"]
-[ext_resource type="Script" path="res://scripts/HUD.gd" id="7_hud"]
+[ext_resource type="Script" uid="uid://b5ep6oc7i214a" path="res://scripts/GameManager.gd" id="1_gm"]
+[ext_resource type="Script" uid="uid://kyck0uqm1oma" path="res://scripts/Player.gd" id="2_pl"]
+[ext_resource type="Script" uid="uid://et04jplvvsxw" path="res://scripts/PlayerVisual.gd" id="3_pv"]
+[ext_resource type="Script" uid="uid://b1d8n6giy3rwo" path="res://scripts/Rope.gd" id="4_rp"]
+[ext_resource type="Script" uid="uid://cqabc3ojyrkmr" path="res://scripts/Checkpoint.gd" id="5_cp"]
+[ext_resource type="Script" uid="uid://d03q8obkwevpv" path="res://scripts/Goal.gd" id="6_gl"]
+[ext_resource type="Script" uid="uid://wp4ju6wbxx00" path="res://scripts/HUD.gd" id="7_hud"]
 
 [sub_resource type="RectangleShape2D" id="shape_ground_long"]
 size = Vector2(800, 60)
@@ -14,14 +14,11 @@ size = Vector2(800, 60)
 [sub_resource type="RectangleShape2D" id="shape_ground_mid"]
 size = Vector2(400, 60)
 
-[sub_resource type="RectangleShape2D" id="shape_high_platform"]
-size = Vector2(400, 40)
-
 [sub_resource type="RectangleShape2D" id="shape_pillar"]
 size = Vector2(50, 160)
 
-[sub_resource type="RectangleShape2D" id="shape_player"]
-size = Vector2(50, 60)
+[sub_resource type="RectangleShape2D" id="shape_high_platform"]
+size = Vector2(400, 40)
 
 [sub_resource type="RectangleShape2D" id="shape_area_100"]
 size = Vector2(100, 100)
@@ -29,217 +26,208 @@ size = Vector2(100, 100)
 [sub_resource type="RectangleShape2D" id="shape_goal"]
 size = Vector2(120, 160)
 
-[node name="Main" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="shape_player"]
+size = Vector2(50, 60)
+
+[node name="Main" type="Node2D" unique_id=1634030934]
 script = ExtResource("1_gm")
 player_a_path = NodePath("PlayerA")
 player_b_path = NodePath("PlayerB")
 camera_path = NodePath("Camera2D")
-checkpoint_paths = [NodePath("World/CP0"), NodePath("World/CP1")]
-death_y = 900.0
+checkpoint_paths = Array[NodePath]([NodePath("World/CP0"), NodePath("World/CP1")])
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=1624424923]
 
-[node name="BgSky" type="ColorRect" parent="World"]
+[node name="BgSky" type="ColorRect" parent="World" unique_id=700651075]
 offset_left = -500.0
 offset_top = -500.0
 offset_right = 3000.0
 offset_bottom = 700.0
+offset_transform_enabled = true
 color = Color(0.65, 0.847, 1, 1)
 
-[node name="BgCloud1" type="ColorRect" parent="World"]
+[node name="BgCloud1" type="ColorRect" parent="World" unique_id=1063694892]
 offset_left = 200.0
 offset_top = -200.0
 offset_right = 500.0
 offset_bottom = -140.0
 color = Color(1, 0.973, 0.906, 1)
 
-[node name="BgCloud2" type="ColorRect" parent="World"]
+[node name="BgCloud2" type="ColorRect" parent="World" unique_id=1205177073]
 offset_left = 900.0
 offset_top = -300.0
 offset_right = 1300.0
 offset_bottom = -230.0
 color = Color(1, 0.973, 0.906, 1)
 
-[node name="BgCloud3" type="ColorRect" parent="World"]
+[node name="BgCloud3" type="ColorRect" parent="World" unique_id=1793478068]
 offset_left = 1700.0
 offset_top = -180.0
 offset_right = 2100.0
 offset_bottom = -120.0
 color = Color(1, 0.973, 0.906, 1)
 
-; ---- 起始地面 ----
-[node name="Ground1" type="StaticBody2D" parent="World"]
+[node name="Ground1" type="StaticBody2D" parent="World" unique_id=1949592185]
 position = Vector2(400, 500)
 
-[node name="Visual" type="ColorRect" parent="World/Ground1"]
+[node name="Visual" type="ColorRect" parent="World/Ground1" unique_id=1882543963]
 offset_left = -400.0
 offset_top = -30.0
 offset_right = 400.0
 offset_bottom = 30.0
 color = Color(0.722, 0.902, 0.757, 1)
 
-[node name="Top" type="ColorRect" parent="World/Ground1"]
+[node name="Top" type="ColorRect" parent="World/Ground1" unique_id=315075090]
 offset_left = -400.0
 offset_top = -30.0
 offset_right = 400.0
 offset_bottom = -22.0
 color = Color(0.561, 0.749, 0.627, 1)
 
-[node name="Coll" type="CollisionShape2D" parent="World/Ground1"]
+[node name="Coll" type="CollisionShape2D" parent="World/Ground1" unique_id=513826952]
 shape = SubResource("shape_ground_long")
 
-; ---- 中段平台（Gap 后的落脚点） ----
-[node name="Ground2" type="StaticBody2D" parent="World"]
+[node name="Ground2" type="StaticBody2D" parent="World" unique_id=665078945]
 position = Vector2(1200, 500)
 
-[node name="Visual" type="ColorRect" parent="World/Ground2"]
+[node name="Visual" type="ColorRect" parent="World/Ground2" unique_id=654851051]
 offset_left = -200.0
 offset_top = -30.0
 offset_right = 200.0
 offset_bottom = 30.0
 color = Color(0.722, 0.902, 0.757, 1)
 
-[node name="Top" type="ColorRect" parent="World/Ground2"]
+[node name="Top" type="ColorRect" parent="World/Ground2" unique_id=681666614]
 offset_left = -200.0
 offset_top = -30.0
 offset_right = 200.0
 offset_bottom = -22.0
 color = Color(0.561, 0.749, 0.627, 1)
 
-[node name="Coll" type="CollisionShape2D" parent="World/Ground2"]
+[node name="Coll" type="CollisionShape2D" parent="World/Ground2" unique_id=2119894823]
 shape = SubResource("shape_ground_mid")
 
-; ---- 柱子（用来练 anchor 荡秋千） ----
-[node name="Pillar" type="StaticBody2D" parent="World"]
+[node name="Pillar" type="StaticBody2D" parent="World" unique_id=1662253149]
 position = Vector2(1550, 390)
 
-[node name="Visual" type="ColorRect" parent="World/Pillar"]
+[node name="Visual" type="ColorRect" parent="World/Pillar" unique_id=511167698]
 offset_left = -25.0
 offset_top = -80.0
 offset_right = 25.0
 offset_bottom = 80.0
 color = Color(0.549, 0.372, 0.263, 1)
 
-[node name="Coll" type="CollisionShape2D" parent="World/Pillar"]
+[node name="Coll" type="CollisionShape2D" parent="World/Pillar" unique_id=726819756]
 shape = SubResource("shape_pillar")
 
-; ---- 高处平台（终点前的挑战 · 单跳无法抵达，必须借绳弹弓助力） ----
-[node name="HighPlatform" type="StaticBody2D" parent="World"]
+[node name="HighPlatform" type="StaticBody2D" parent="World" unique_id=403687851]
 position = Vector2(1900, 260)
 
-[node name="Visual" type="ColorRect" parent="World/HighPlatform"]
+[node name="Visual" type="ColorRect" parent="World/HighPlatform" unique_id=962879593]
 offset_left = -200.0
 offset_top = -20.0
 offset_right = 200.0
 offset_bottom = 20.0
-color = Color(0.98, 0.784, 0.850, 1)
+color = Color(0.98, 0.784, 0.85, 1)
 
-[node name="Top" type="ColorRect" parent="World/HighPlatform"]
+[node name="Top" type="ColorRect" parent="World/HighPlatform" unique_id=1653851593]
 offset_left = -200.0
 offset_top = -20.0
 offset_right = 200.0
 offset_bottom = -14.0
-color = Color(0.960, 0.635, 0.741, 1)
+color = Color(0.96, 0.635, 0.741, 1)
 
-[node name="Coll" type="CollisionShape2D" parent="World/HighPlatform"]
+[node name="Coll" type="CollisionShape2D" parent="World/HighPlatform" unique_id=1080583871]
 shape = SubResource("shape_high_platform")
 
-; ---- 检查点 0（起点） ----
-[node name="CP0" type="Area2D" parent="World"]
+[node name="CP0" type="Area2D" parent="World" unique_id=301400138]
 position = Vector2(150, 440)
 script = ExtResource("5_cp")
-index = 0
 game_manager = NodePath("../..")
 
-[node name="Coll" type="CollisionShape2D" parent="World/CP0"]
+[node name="Coll" type="CollisionShape2D" parent="World/CP0" unique_id=2018754126]
 shape = SubResource("shape_area_100")
 
-[node name="Flag" type="ColorRect" parent="World/CP0"]
+[node name="Flag" type="ColorRect" parent="World/CP0" unique_id=162947368]
 offset_left = -6.0
 offset_top = -50.0
 offset_right = 6.0
 offset_bottom = 20.0
-color = Color(0.98, 0.784, 0.850, 1)
+color = Color(0.98, 0.784, 0.85, 1)
 
-; ---- 检查点 1（中段） ----
-[node name="CP1" type="Area2D" parent="World"]
+[node name="CP1" type="Area2D" parent="World" unique_id=1657747402]
 position = Vector2(1200, 440)
 script = ExtResource("5_cp")
 index = 1
 game_manager = NodePath("../..")
 
-[node name="Coll" type="CollisionShape2D" parent="World/CP1"]
+[node name="Coll" type="CollisionShape2D" parent="World/CP1" unique_id=422566563]
 shape = SubResource("shape_area_100")
 
-[node name="Flag" type="ColorRect" parent="World/CP1"]
+[node name="Flag" type="ColorRect" parent="World/CP1" unique_id=1772476280]
 offset_left = -6.0
 offset_top = -50.0
 offset_right = 6.0
 offset_bottom = 20.0
 color = Color(0.722, 0.902, 0.757, 1)
 
-; ---- 终点 ----
-[node name="Goal" type="Area2D" parent="World"]
+[node name="Goal" type="Area2D" parent="World" unique_id=1121352978]
 position = Vector2(2050, 180)
 script = ExtResource("6_gl")
 game_manager = NodePath("../..")
 
-[node name="Coll" type="CollisionShape2D" parent="World/Goal"]
+[node name="Coll" type="CollisionShape2D" parent="World/Goal" unique_id=1720295818]
 shape = SubResource("shape_goal")
 
-[node name="Visual" type="ColorRect" parent="World/Goal"]
+[node name="Visual" type="ColorRect" parent="World/Goal" unique_id=1492517985]
 offset_left = -60.0
 offset_top = -80.0
 offset_right = 60.0
 offset_bottom = 80.0
 color = Color(1, 0.831, 0.4, 0.5)
 
-; ==================== 玩家 A（炭花 Sumika） ====================
-[node name="PlayerA" type="CharacterBody2D" parent="."]
+[node name="PlayerA" type="CharacterBody2D" parent="." unique_id=148851047]
 position = Vector2(170, 400)
 script = ExtResource("2_pl")
-char_kind = 0
-input_prefix = "p1"
 
-[node name="Coll" type="CollisionShape2D" parent="PlayerA"]
+[node name="Coll" type="CollisionShape2D" parent="PlayerA" unique_id=222928971]
 shape = SubResource("shape_player")
 
-[node name="Visual" type="Node2D" parent="PlayerA"]
+[node name="Visual" type="Node2D" parent="PlayerA" unique_id=1899954110]
 script = ExtResource("3_pv")
 
-; ==================== 玩家 B（煤苗 Sumina） ====================
-[node name="PlayerB" type="CharacterBody2D" parent="."]
+[node name="PlayerB" type="CharacterBody2D" parent="." unique_id=2054323988]
 position = Vector2(240, 400)
 script = ExtResource("2_pl")
 char_kind = 1
 input_prefix = "p2"
 
-[node name="Coll" type="CollisionShape2D" parent="PlayerB"]
+[node name="Coll" type="CollisionShape2D" parent="PlayerB" unique_id=1225055934]
 shape = SubResource("shape_player")
 
-[node name="Visual" type="Node2D" parent="PlayerB"]
+[node name="Visual" type="Node2D" parent="PlayerB" unique_id=1102846079]
 script = ExtResource("3_pv")
 
-; ==================== 绳子 ====================
-[node name="Rope" type="Node2D" parent="."]
+[node name="Rope" type="Node2D" parent="." unique_id=714092787]
 script = ExtResource("4_rp")
 player_a_path = NodePath("../PlayerA")
 player_b_path = NodePath("../PlayerB")
 line_path = NodePath("Line")
+slingshot_boost_up = 2000.0
 
-[node name="Line" type="Line2D" parent="Rope"]
+[node name="Line" type="Line2D" parent="Rope" unique_id=76807073]
 width = 6.0
 default_color = Color(0.435, 0.749, 0.498, 1)
 joint_mode = 2
 round_precision = 4
 
-; ==================== 相机 ====================
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1306004]
 position = Vector2(400, 300)
 position_smoothing_enabled = true
-position_smoothing_speed = 5.0
 
-; ==================== HUD ====================
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1488203064]
 script = ExtResource("7_hud")
 game_manager = NodePath("..")
+player_a_path = NodePath("../PlayerA")
+player_b_path = NodePath("../PlayerB")
+rope_path = NodePath("../Rope")
